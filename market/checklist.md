@@ -1,26 +1,26 @@
 # Submission checklist (one page)
 
-Order matters: fix the repo → publish npm → open the curated PR → submit/trigger the rest. Nothing here has been posted from this workspace.
+Order matters: fix the repo → tag the release → open the curated PR (after the 24 h age gate) → submit/trigger the rest. **Status 2026-12-18:** repo live at <https://github.com/TAKAKI753-alone/raw-to-social>; Release `v0.1.0` + tarball published; `2BingLing/dsh-market` issue #551 opened; awesome fork branch prepared and PR scheduled after the age gate; npm optional/not published.
 
 Rules and URLs were checked on **2026-12-18**; re-read each market's own docs before submitting (they change).
 
 ## A. Repo readiness (T-0)
 
-- [ ] `node scripts/set-owner.mjs <owner>` — no `TAKAKI753-alone` left (`grep -r TAKAKI753-alone` returns only the script itself / docs examples).
-- [ ] Repo created as `TAKAKI753-alone/raw-to-social`, **public**, default branch `main`, MIT license.
-- [ ] GitHub topics set: `dsh-plugin` (required), `dsh`, `dsh-skill`, `deepseek-harness`, `agent-skills`, `claude-skills`, `raw-photo`, `sony-arw`, `photography`, `image-processing`, `jpeg`, `exif`, `social-media`. See `market/repo-metadata.md`.
-- [ ] About description set from `market/repo-metadata.md`; social preview uploaded (`assets/social-preview.png`).
-- [ ] `node scripts/sync-skill.mjs` → `.agents/skills/raw-to-social/` committed (currently empty).
-- [ ] `screenshots.json` entries all exist (at last audit both `assets/screenshot-terminal.png` and `assets/social-preview.png` were present).
-- [ ] `npm test`, `python -m unittest discover -s tests -p "test_*.py" -v`, `npm run check`, `npm pack --dry-run` all pass. Last `node scripts/check.mjs`: missing `requirements.txt`, `references/pipeline.md`, `.agents/skills/raw-to-social`.
-- [ ] Local checks pass: `node scripts/check.mjs`, `node tests/plugin.test.mjs`, 74 Python tests, `npm pack --dry-run`. (No GitHub Actions workflow is shipped; optional to add later.)
-- [ ] `package.json`: `dsh.bundle.patch` present, patch entry `name` == package name, `main` committed, `repository`/`homepage`/`bugs` point at the real repo, `license` MIT, `engines.dsh` set.
-- [ ] No lifecycle scripts (`preinstall`/`install`/`postinstall`/`prepare`), only `prepack`.
-- [ ] README install commands point at the real repo/npm name: `github:TAKAKI753-alone/raw-to-social` and `dsh-skill-raw-to-social`.
-- [ ] Clean-profile install works: `dsh plugin --profile rawtest add github:TAKAKI753-alone/raw-to-social`; skill listed after restart.
-- [ ] **Wait until `created_at + 24 h`** before opening the awesome-dsh-plugin PR (CI gate; stale verdicts refresh, but a compliant PR from the start is cleaner).
+- [x] Owner set via `node scripts/set-owner.mjs TAKAKI753-alone`; no uppercase `OWNER` placeholders remain.
+- [x] Repo created as `TAKAKI753-alone/raw-to-social`, **public**, default branch `main`, MIT license (created `2026-12-18T15:10:59Z`).
+- [x] GitHub topics set: `dsh-plugin`, `dsh`, `dsh-skill`, `deepseek-harness`, `agent-skills`, `claude-skills`, `raw-photo`, `sony-arw`, `photography`, `image-processing`, `jpeg`, `exif`, `social-media`, `wechat`, `weibo`, `xiaohongshu`, `instagram`.
+- [x] About description set from `market/repo-metadata.md`. Social preview upload is manual in GitHub Settings (`assets/social-preview.png`).
+- [x] `node scripts/sync-skill.mjs` → `.agents/skills/raw-to-social/` committed and matching canonical.
+- [x] `screenshots.json` entries exist (`assets/screenshot-terminal.png`, `assets/social-preview.png`).
+- [x] Local checks pass: `node scripts/check.mjs`, plugin tests 4/4, Python tests 74/74, 16/16 regression SHA-256 identical, `npm pack --dry-run`. No GitHub Actions workflow is shipped.
+- [x] `package.json`: `dsh.bundle.patch`, patch entry name == package name, `main` committed, `repository`/`homepage`/`bugs` point at the real repo, `license` MIT, `engines.dsh` set.
+- [x] No lifecycle scripts (`preinstall`/`install`/`postinstall`/`prepare`), only `prepack`.
+- [x] README install commands point at the real repo + tarball: `github:TAKAKI753-alone/raw-to-social`, `releases/latest/download/raw-to-social.tgz`.
+- [x] Clean-profile tarball install verified: `dsh plugin --profile rawtest add <release tarball URL>` → dependency `dsh-skill-raw-to-social@0.1.0`, `--dump-config` mounts `skill-raw-to-social`. (GitHub source install was blocked by the local sandbox's git spawn, not by the package.)
+- [x] Release `v0.1.0` + `raw-to-social.tgz` + versioned tarball published; asset URLs verified 200.
+- [ ] **Open the awesome-dsh-plugin PR at/after `created_at + 24 h`** (`2026-12-19T15:10:59Z`; fork branch + YAML ready; scheduled reminder set).
 
-## B. npm (T-0, independent of awesome PR)
+## B. npm (optional — not required for listing)
 
 - [ ] `dsh-skill-raw-to-social` name still free (`https://registry.npmjs.org/dsh-skill-raw-to-social` → 404; was free on 2026-12-18).
 - [ ] `npm login`; `npm publish --access public`.
@@ -28,18 +28,21 @@ Rules and URLs were checked on **2026-12-18**; re-read each market's own docs be
 - [ ] Not a `0.0.0-stage` placeholder; if mirror lags, `curl -X PUT https://registry.npmmirror.com/dsh-skill-raw-to-social/sync`.
 - [ ] Tag `v0.1.0` + GitHub Release; clean-profile install with `dsh-skill-raw-to-social@0.1.0` (pin — <24 h releases are skipped by pnpm otherwise).
 
+The no-npm install path is already live: Release `v0.1.0` tarball at `https://github.com/TAKAKI753-alone/raw-to-social/releases/latest/download/raw-to-social.tgz`, verified by a clean-profile DSH install.
+
 ## C. awesome-dsh-plugin PR (T+24 h) — keystone
 
-- [ ] Fork `awesome-dsh-plugin/awesome-dsh-plugin`; branch `add-TAKAKI753-alone__raw-to-social`.
-- [ ] Add **only** `data/plugins/TAKAKI753-alone__raw-to-social.yml` from `market/awesome-dsh-plugin.yml` (fill TAKAKI753-alone; optionally keep the icon line only if `main` branch + `assets/icon-512.png` resolve).
+- [x] Fork `awesome-dsh-plugin/awesome-dsh-plugin`; branch `add-TAKAKI753-alone__raw-to-social` pushed to the fork with **only** `data/plugins/TAKAKI753-alone__raw-to-social.yml` added.
+- [x] YAML parses and matches `market/awesome-dsh-plugin.yml` (incl. icon + tarball fields).
+- [ ] Open the PR at/after `2026-12-19T15:10:59Z` with the title/body from `market/awesome-dsh-plugin-pr.md` (fill `<DATE>`).
 - [ ] Optional local preview `npm ci && node scripts/generate-readme.mjs`; do **not** commit README changes.
 - [ ] Open PR with title/body from `market/awesome-dsh-plugin-pr.md`; fill `<REPO_CREATED_AT>`, `<DATE>`, `<VERSION>`; check the boxes.
 - [ ] Watch CI: entry count → `dsh.bundle` → repo age → awesome-lint/site build; answer `held: author` on the same branch (one comment).
 - [ ] After merge: entry in `awesome-dsh-plugin.com/plugins.json`; `dshmarket` / `dshmarket.com` pick it up; `cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json` includes it (native Discover).
 
-## D. 2BingLing/dsh-market (T+24 h; optional issue, auto-scan also runs daily 06:00)
+## D. 2BingLing/dsh-market (issue submitted T-0; daily scan also runs 06:00)
 
-- [ ] Open issue from `market/2bingling-dsh-market-issue.md` (template link or manual title `[提交插件] raw-to-social` + label `submission`).
+- [x] Issue #551 opened with title `[提交插件] raw-to-social` and label `submission`: <https://github.com/2BingLing/dsh-market/issues/551>.
 - [ ] Next day (~06:00) check for auto-reply/close; search `raw-to-social` on `dsh.market`. If not listed, reopen/comment.
 - [ ] Note: it is separate from `dshmarket` / `dsh-market/dsh-market`.
 

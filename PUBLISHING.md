@@ -2,9 +2,9 @@
 
 Where and how to list `raw-to-social` — the DSH skill plugin `dsh-skill-raw-to-social` with its bundled `raw-to-social` skill — in the DeepSeek Harness ecosystem, and the exact steps, constraints and verification for each route.
 
-**Prepared:** 2026-12-18 (all mechanisms below were fetched/read on that date). **Nothing has been submitted, posted, or published from this workspace.** Everything here is a runbook for the maintainer.
+**Prepared:** 2026-12-18 (all mechanisms below were fetched/read on that date). **Status on 2026-12-18:** the repo is live at <https://github.com/TAKAKI753-alone/raw-to-social>; Release `v0.1.0` includes a prebuilt tarball; `2BingLing/dsh-market` issue <https://github.com/2BingLing/dsh-market/issues/551> is open; the `awesome-dsh-plugin` fork branch is prepared and the PR is scheduled for after the 24-hour repo-age gate. The topic-driven markets pick the repo up from `dsh-plugin`; npm is not published (the release tarball is the no-npm install path).
 **Copy-paste assets:** [`market/`](market/) — entry YAML, PR/issue bodies, npm runbook, repo metadata, one-page checklist.
-**Replacement marker:** `TAKAKI753-alone` = the GitHub user/org that will host `raw-to-social`. `node scripts/set-owner.mjs <owner>` rewrites `TAKAKI753-alone` across the repo (including this file and `market/`).
+**Owner:** `TAKAKI753-alone`; uppercase placeholders have been replaced by `node scripts/set-owner.mjs`.
 
 Ecosystem rules change quickly and most channels are third-party community projects. Re-read each market's own docs right before submitting; §15 lists what is uncertain or was not independently verified.
 
@@ -14,10 +14,10 @@ Ecosystem rules change quickly and most channels are third-party community proje
 
 | When | Action | Asset |
 |---|---|---|
-| **T-0** (repo fix) | Replace `TAKAKI753-alone`; run `node scripts/sync-skill.mjs` and commit `.agents/skills/raw-to-social/`; get `npm run check` green (last audit blocked on `assets/raw-to-social/requirements.txt`, `assets/raw-to-social/references/pipeline.md`, and the `.agents` mirror); confirm Python exporter + tests pass; set GitHub topics **`dsh-plugin`** (+ `dsh`, `dsh-skill`, `deepseek-harness`, `agent-skills`, `claude-skills`, …); set About description. | [market/repo-metadata.md](market/repo-metadata.md), [market/checklist.md](market/checklist.md) |
-| **T-0** (npm) | Publish `dsh-skill-raw-to-social@0.1.0`; verify `dist-tags.latest` + tarball; install-test in a clean profile with the version pinned. | [market/npm-publish.md](market/npm-publish.md) |
-| **T+24 h** (keystone) | Open the **awesome-dsh-plugin** PR adding one file `data/plugins/TAKAKI753-alone__raw-to-social.yml`. This single PR feeds `awesome-dsh-plugin.com`, the `dshmarket` plugin (`dsh-market/dsh-market`), `dshmarket.com`, the native DSH Discover index (`dsh-plugin-catalog`) and aggregators such as `dshget.com`. | [market/awesome-dsh-plugin.yml](market/awesome-dsh-plugin.yml), [market/awesome-dsh-plugin-pr.md](market/awesome-dsh-plugin-pr.md) |
-| **T+24 h** | Open the **2BingLing/dsh-market** submission issue (optional — its daily topic scan can also find the repo) and submit to **dsh.so** (explicit submit + topic auto-index). | [market/2bingling-dsh-market-issue.md](market/2bingling-dsh-market-issue.md), [market/dsh-so-submission.md](market/dsh-so-submission.md) |
+| **T-0** (repo fix) — **done** | Owner set, `.agents` mirror synced, tests green, topics + About description set, Release `v0.1.0` and tarball published. GitHub's social-preview setting is manual (upload `assets/social-preview.png` in Settings if desired). | [market/repo-metadata.md](market/repo-metadata.md), [market/checklist.md](market/checklist.md) |
+| **T-0** (npm) — optional | Not published. `dsh-skill-raw-to-social@0.1.0` is ready; the GitHub Release tarball is the no-npm install path. | [market/npm-publish.md](market/npm-publish.md) |
+| **T+24 h** (keystone) | Open the **awesome-dsh-plugin** PR adding one file `data/plugins/TAKAKI753-alone__raw-to-social.yml`. This single PR feeds `awesome-dsh-plugin.com`, the `dshmarket` plugin (`dsh-market/dsh-market`), `dshmarket.com`, the native DSH Discover index (`dsh-plugin-catalog`) and aggregators such as `dshget.com`. Fork branch is prepared at `qa/awesome-fork`. | [market/awesome-dsh-plugin.yml](market/awesome-dsh-plugin.yml), [market/awesome-dsh-plugin-pr.md](market/awesome-dsh-plugin-pr.md) |
+| **T+24 h** — **done T-0** | `2BingLing/dsh-market` issue #551 opened; `dsh.so` auto-indexes from the `dsh-plugin` topic, explicit submit optional. | [market/2bingling-dsh-market-issue.md](market/2bingling-dsh-market-issue.md), [market/dsh-so-submission.md](market/dsh-so-submission.md) |
 | **Automatic** | YELEBAI/dsh-plugin-marketplace (every 2 h), bradeGithub/DSH-Plugins-Marketplace (every 2 h), Noob-stupid/dsh-plugin-gating-hub (every 6 h, capped), AwesomeHou/dsh-plugin-marketplace (live topic sync), dsh-find-plugin (live topic search), dsh-plugin-radar (auto + optional PR) — all keyed off the **`dsh-plugin` topic**, no submission. | §6–§12 |
 | **Any time** | `npx skills add TAKAKI753-alone/raw-to-social --skill raw-to-social -a universal` for cross-agent distribution; skills.sh indexes by usage (no submit form found). | §13 |
 | **Optional** | Add the second curated list **fendouai/awesome-deepseek-harness** (issue or PR); optionally register on dsh-plugin-radar `PLUGINS.md`. | [market/awesome-deepseek-harness.md](market/awesome-deepseek-harness.md) |
@@ -43,7 +43,7 @@ Audited against the actual working tree on 2026-12-18 (another teammate was stil
 | `.agents/skills/raw-to-social/` mirror | ✅ | 5 files mirrored; `check.mjs` green. |
 | Exporter (`assets/raw-to-social/scripts/raw_to_social.py`), `requirements.txt`, `references/pipeline.md`, Python tests | ✅ | 59.5 KB CLI, requirements, 30 KB pipeline reference, 74 tests; 74/74 pass and 16/16 regression outputs SHA-256-identical. |
 | Owner identity | ✅ | Set to `TAKAKI753-alone`; no uppercase `OWNER` placeholders remain outside this runbook's explanation. |
-| GitHub repo, topics, description, age | ⏳ | Public repo `TAKAKI753-alone/raw-to-social`, default branch `main`, topic `dsh-plugin`; **repo must be ≥ 24 h old** for awesome-dsh-plugin. |
+| GitHub repo, topics, description, age | ✅ live; ⏳ age gate | Public repo `TAKAKI753-alone/raw-to-social`, default branch `main`, topics set (incl. `dsh-plugin`), About set; created `2026-12-18T15:10:59Z`. **awesome-dsh-plugin needs the repo ≥ 24 h old.** |
 | npm package | ⏳ optional | Not required for listing; a GitHub Release tarball can supply the same install path. `dsh-skill-raw-to-social` was free on the registry on 2026-12-18 (404). |
 | CI | — | No workflow is shipped in the repo: local checks pass (`node scripts/check.mjs`, `node tests/plugin.test.mjs`, 74 Python tests) and a GitHub Actions workflow can be added later with a token that has the `workflow` scope. No market requires one. |
 

@@ -48,7 +48,7 @@ Do **not** add `dsh-pack` (that is for DSH integration packs, not this bundle).
 
 - **Social preview**: upload `assets/social-preview.png` (1280×640) under Settings → General → Social preview.
 - **Website**: optional — leave blank, or `https://github.com/TAKAKI753-alone/raw-to-social#readme`. Do not point it to a marketplace before the listing exists.
-- **Releases**: tag `v0.1.0` on the release commit; release notes from `CHANGELOG.md`. A GitHub Release tarball is **not required** (npm + source both install); if you attach one for other stores, use a version-free asset name such as `raw-to-social.tgz` (a `latest/download/raw-to-social.tgz` URL then never rots).
+- **Releases**: `v0.1.0` published with release notes from `CHANGELOG.md`, a versioned tarball and a version-free `raw-to-social.tgz`. The market entry's `tarball:` uses `releases/latest/download/raw-to-social.tgz`; keep uploading that name with future releases.
 - **Default branch**: `main` (the icon URL in `market/awesome-dsh-plugin.yml` assumes `main`; the repo is public).
 - **License**: MIT (`LICENSE` + `package.json` `"license": "MIT"`).
 - **npm**: repository field points back to `https://github.com/TAKAKI753-alone/raw-to-social`; npm publication is optional (the package is not on npm).
