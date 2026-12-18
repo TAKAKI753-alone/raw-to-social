@@ -17,7 +17,7 @@ installable with `dsh plugin add`.
 
 - [x] `package.json` declares `dsh.bundle.patch` (`./cordis.patch.yml`); the patch inserts a loader entry
       whose `name` equals the npm package name `dsh-skill-raw-to-social`; `main` (`lib/index.js`) is committed.
-- [x] Repository created `2026-12-18T15:10:59Z`; this PR opened `2026-12-19` — more than 1 day later.
+- [ ] Repository created `2026-12-18T15:10:59Z`; this PR opened `2026-12-18`, before the 24 h age gate. The gate should clear at `2026-12-19T15:10:59Z`; the Re-check workflow re-runs aged-in PRs every 6 h.
 - [x] Topic `dsh-plugin` is set (plus `dsh`, `dsh-skill`, `deepseek-harness`, `agent-skills`).
 - [x] Descriptions are single-line, factual, without marketing terms, and each claim maps to code:
       embedded full-resolution JPEG extraction (`assets/raw-to-social/scripts/raw_to_social.py`), orientation

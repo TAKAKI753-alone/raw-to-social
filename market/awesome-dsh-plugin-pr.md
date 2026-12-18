@@ -44,7 +44,7 @@ Add TAKAKI753-alone/raw-to-social
 
 ## PR body
 
-Markdown — fill in the angle-bracket placeholders, delete options that do not apply, keep it factual. A dated, ready-to-paste version (for a 2026-12-19 PR) is in [`awesome-dsh-plugin-pr-body.md`](awesome-dsh-plugin-pr-body.md).
+Markdown — fill in the angle-bracket placeholders, delete options that do not apply, keep it factual. A dated, ready-to-paste version (PR opened 2026-12-18, before the 24 h gate) is in [`awesome-dsh-plugin-pr-body.md`](awesome-dsh-plugin-pr-body.md).
 
 ```markdown
 ## New entry: raw-to-social (category: `skill`)
@@ -66,7 +66,7 @@ installable with `dsh plugin add`.
 
 - [x] `package.json` declares `dsh.bundle.patch` (`./cordis.patch.yml`); the patch inserts a loader entry
       whose `name` equals the npm package name `dsh-skill-raw-to-social`; `main` (`lib/index.js`) is committed.
-- [x] Repository created `2026-12-18T15:10:59Z`; this PR opened `<DATE>` — more than 1 day later.
+- [ ] Repository created `2026-12-18T15:10:59Z`; this PR opened `2026-12-18`, before the 24 h age gate. The gate should clear at `2026-12-19T15:10:59Z`; the Re-check workflow re-runs aged-in PRs every 6 h.
 - [x] Topic `dsh-plugin` is set (plus `dsh`, `dsh-skill`, `deepseek-harness`, `agent-skills`).
 - [x] Descriptions are single-line, factual, without marketing terms, and each claim maps to code:
       embedded full-resolution JPEG extraction (`assets/raw-to-social/scripts/raw_to_social.py`), orientation

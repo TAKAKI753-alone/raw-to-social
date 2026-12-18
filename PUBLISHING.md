@@ -48,7 +48,7 @@ Audited against the actual working tree on 2026-12-18 (another teammate was stil
 | CI | — | No workflow is shipped in the repo: local checks pass (`node scripts/check.mjs`, `node tests/plugin.test.mjs`, 74 Python tests) and a GitHub Actions workflow can be added later with a token that has the `workflow` scope. No market requires one. |
 
 **Repo name:** `raw-to-social` (slug-safe: matches `^[a-z0-9]+(-[a-z0-9]+)*$`).
-**Package name:** `dsh-skill-raw-to-social`; loader entry name matches; npm `repository` field points at the repo (after `set-owner`).
+**Package name:** `dsh-skill-raw-to-social`; loader entry name matches; npm `repository` field points at the repo.
 **Description used in listings** (see [market/awesome-dsh-plugin.yml](market/awesome-dsh-plugin.yml)): every claim maps to code — embedded full-resolution JPEG extraction (`raw_to_social.py`), orientation 90° CCW / EXIF orientation handling, `--aspect 4:5|3:4` crops, Lanczos 2048 px long edge, light luminance-only USM, baseline q92 4:4:4 JPEG + embedded sRGB ICC, EXIF/GPS stripped, Sony ARW tested / other TIFF-based RAW best effort.
 
 ---
@@ -130,7 +130,7 @@ npm dsh-skill-raw-to-social ──► dsh plugin --profile web add dsh-skill-raw
 - **`name`** must be `owner/repo` for new submissions (it is the link text); CI only rejects a name pointing at a different repo.
 - **Optional `icon`:** GitHub-hosted raster (png/jpg/jpeg/webp), ~96 px display, square best; SVG/third-party hosts rejected. Our template uses `https://raw.githubusercontent.com/TAKAKI753-alone/raw-to-social/main/assets/icon-512.png` — keep it only if the default branch is `main` and the file is committed; otherwise drop the line.
 - **Optional `tarball`:** only for repos that cannot install from source; not needed here (npm + source both install).
-- **No `npm:` field:** hand-written `npm:` is rejected. The npm mapping is auto-collected only when the published package's `repository` field points back to this repo. ✅ after `set-owner` + publish.
+- **No `npm:` field:** hand-written `npm:` is rejected. The npm mapping is auto-collected only when the published package's `repository` field points back to this repo. ✅ `repository` points back; npm is not published (optional).
 - **Screenshots:** declare them in this repo's `screenshots.json` (1–8 relative paths, or GitHub-hosted https URLs). Ours exists; fix the missing `assets/screenshot-terminal.png`.
 - **Official `@deepseek-ai/*` packages** belong in `peerDependencies` with an explicit prerelease branch; our plugin has **no** runtime/peer dependencies, so this does not apply. (The plugin's `BUNDLED_SKILL_RANK = 600` comment explains the intentional hard-coding to avoid a peer dependency.)
 - **Not a meta-package:** this repo does something itself (registers a bundled skill via `ctx.skills`), so it is a plugin, not an aggregator. ✅
@@ -185,7 +185,7 @@ Repo <https://github.com/YELEBAI/dsh-plugin-marketplace>; registry `https://raw.
 - If `dsh.client` is declared: platform `web` + `./client` export. N/A (host-only plugin).
 - Bundle patch is a valid YAML operation array and **inserts at least one loader entry whose `name` equals the npm package name**. ✅ `name: 'dsh-skill-raw-to-social'` — `scripts/check.mjs` enforces this locally too.
 - All public fields and the exact commit are schema-validated; the default-branch commit SHA is pinned.
-- README must contain a `dsh plugin --profile … add github:…` command. ✅ `dsh plugin --profile web add github:TAKAKI753-alone/raw-to-social` (after `set-owner`).
+- README must contain a `dsh plugin --profile … add github:…` command. ✅ `dsh plugin --profile web add github:TAKAKI753-alone/raw-to-social`.
 - **Lifecycle scripts:** `preinstall` / `install` / `postinstall` / `prepare` on the GitHub source force "guided" (build-approval) installation. Our repo has none (only `prepack`, which does not run on dependency install). So the GitHub source is eligible for automatic one-click; publishing npm gives the cleanest exact-version path.
 - npm exact versions: same package name/version, registry URL + SHA-512 integrity, package identity, bundle patch, all runtime entries; npm tarball with runtime artifacts and no lifecycle scripts → one-click.
 - Optional `dsh.marketplace` declaration — ours is already the documented shape: `{"profiles":["web","desktop"],"requiresBuildApproval":false,"requiresRestart":true,"manualSteps":false}`. The `desktop` entry makes the listing visible in the DSH Desktop market (desktop lists only entries whose Profile list includes `desktop`).
