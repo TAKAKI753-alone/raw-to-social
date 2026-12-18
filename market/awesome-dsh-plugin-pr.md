@@ -44,7 +44,7 @@ Add TAKAKI753-alone/raw-to-social
 
 ## PR body
 
-Markdown — fill in the angle-bracket placeholders, delete options that do not apply, keep it factual.
+Markdown — fill in the angle-bracket placeholders, delete options that do not apply, keep it factual. A dated, ready-to-paste version (for a 2026-12-19 PR) is in [`awesome-dsh-plugin-pr-body.md`](awesome-dsh-plugin-pr-body.md).
 
 ```markdown
 ## New entry: raw-to-social (category: `skill`)
