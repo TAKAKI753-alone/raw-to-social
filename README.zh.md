@@ -38,7 +38,7 @@
 
 每张写完后都会重新打开校验：尺寸、ICC、4:4:4、baseline JPEG、无 EXIF。命令行会提示提取异常，可选输出 JSON 报告和联系表（contact sheet）方便挑片。
 
-**已验证：** 74 个导出器测试（合成 ARW/DNG/NEF/CR2/PEF 样本）、Node 插件/仓库测试，以及 16 张 Sony A7R V 实拍回归——输出与参考版本 **SHA-256 逐字节一致**（16/16，0 失败）。
+**已验证：** 74 个导出器测试（合成 ARW/DNG/NEF/CR2/PEF 样本）、Node 插件/仓库测试，以及 16 张 Sony A7R V 实拍回归——输出与参考版本 **SHA-256 逐字节一致**（16/16，0 失败）。发布时还验证了：干净 profile 的 DSH tarball 安装、`--dump-config` 挂载、skill 加载时显示 base directory，以及 `npx skills add ... --list` 发现（找到 1 个 skill：`raw-to-social`）。
 
 ## 安装
 

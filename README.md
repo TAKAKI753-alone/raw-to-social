@@ -38,7 +38,7 @@ A 61 MP Sony ARW is 60–75 MB. WeChat, Weibo, Xiaohongshu and Instagram display
 
 Every file is reopened and checked after writing: dimensions, ICC, 4:4:4, baseline JPEG and no EXIF. The CLI reports extraction warnings and can write a JSON report and contact sheet for review.
 
-**Verified:** 74 exporter tests on synthetic ARW/DNG/NEF/CR2/PEF fixtures, Node plugin/repo tests, and a 16-image Sony A7R V regression whose outputs are **byte-identical (SHA-256)** to the reference exports (0 failures, 16/16).
+**Verified:** 74 exporter tests on synthetic ARW/DNG/NEF/CR2/PEF fixtures, Node plugin/repo tests, and a 16-image Sony A7R V regression whose outputs are **byte-identical (SHA-256)** to the reference exports (0 failures, 16/16). Also verified at release: clean-profile DSH tarball install, `--dump-config` mount, skill loading with its base-directory hint, and `npx skills add ... --list` discovery (finds 1 skill: `raw-to-social`).
 
 ## Install
 
