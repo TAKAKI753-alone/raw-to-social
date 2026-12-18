@@ -1,13 +1,13 @@
 # market/ — ready-to-submit marketplace assets
 
-**Status 2026-12-18:** repo live at <https://github.com/TAKAKI753-alone/raw-to-social>; Release `v0.1.0` + tarball published; `2BingLing/dsh-market` issue #551 opened; awesome fork branch prepared and PR scheduled after the 24 h age gate; npm not published (optional). The kit below is retained as the runbook.
+**Status 2026-12-18:** repo live at <https://github.com/TAKAKI753-alone/raw-to-social>; Release `v0.1.0` + tarball published; `2BingLing/dsh-market` issue #551 opened; awesome-dsh-plugin PR #24438 opened (before the 24 h gate; Re-check workflow handles aging in); npm not published (optional). The kit below is retained as the runbook.
 
 The analysis, rules, sources and caveats live in [`../PUBLISHING.md`](../PUBLISHING.md). Start there if you have not read it.
 
 | File | Used for | Action |
 |---|---|---|
-| [`awesome-dsh-plugin.yml`](awesome-dsh-plugin.yml) | **The entry file** for `awesome-dsh-plugin/awesome-dsh-plugin` → copy to `data/plugins/TAKAKI753-alone__raw-to-social.yml` | Branch prepared; PR after repo is 24 h old |
-| [`awesome-dsh-plugin-pr.md`](awesome-dsh-plugin-pr.md) | Fork/branch/commit commands + PR title and body for the awesome PR | PR pending |
+| [`awesome-dsh-plugin.yml`](awesome-dsh-plugin.yml) | **The entry file** for `awesome-dsh-plugin/awesome-dsh-plugin` → copy to `data/plugins/TAKAKI753-alone__raw-to-social.yml` | PR #24438 open (age gate pending) |
+| [`awesome-dsh-plugin-pr.md`](awesome-dsh-plugin-pr.md) | Fork/branch/commit commands + PR title and body for the awesome PR | PR opened |
 | [`2bingling-dsh-market-issue.md`](2bingling-dsh-market-issue.md) | Issue title/body for `2BingLing/dsh-market` (`dsh.market`) — optional, its daily topic scan also finds the repo | Done (#551) |
 | [`dsh-so-submission.md`](dsh-so-submission.md) | What to paste on `https://www.dsh.so/submit/`, acceptance criteria, follow-up | Submit |
 | [`awesome-deepseek-harness.md`](awesome-deepseek-harness.md) | JSON entry + PR commands + issue-form table for `fendouai/awesome-deepseek-harness` | Optional PR or issue |

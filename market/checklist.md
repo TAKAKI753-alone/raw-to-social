@@ -1,6 +1,6 @@
 # Submission checklist (one page)
 
-Order matters: fix the repo → tag the release → open the curated PR (after the 24 h age gate) → submit/trigger the rest. **Status 2026-12-18:** repo live at <https://github.com/TAKAKI753-alone/raw-to-social>; Release `v0.1.0` + tarball published; `2BingLing/dsh-market` issue #551 opened; awesome fork branch prepared and PR scheduled after the age gate; npm optional/not published.
+Order matters: fix the repo → tag the release → open the curated PR → submit/trigger the rest. **Status 2026-12-18:** repo live at <https://github.com/TAKAKI753-alone/raw-to-social>; Release `v0.1.0` + tarball published; `2BingLing/dsh-market` issue #551 opened; awesome-dsh-plugin PR #24438 opened (before the age gate; Re-check workflow handles aging in); npm optional/not published.
 
 Rules and URLs were checked on **2026-12-18**; re-read each market's own docs before submitting (they change).
 
@@ -18,7 +18,7 @@ Rules and URLs were checked on **2026-12-18**; re-read each market's own docs be
 - [x] README install commands point at the real repo + tarball: `github:TAKAKI753-alone/raw-to-social`, `releases/latest/download/raw-to-social.tgz`.
 - [x] Clean-profile tarball install verified: `dsh plugin --profile rawtest add <release tarball URL>` → dependency `dsh-skill-raw-to-social@0.1.0`, `--dump-config` mounts `skill-raw-to-social`. (GitHub source install was blocked by the local sandbox's git spawn, not by the package.)
 - [x] Release `v0.1.0` + `raw-to-social.tgz` + versioned tarball published; asset URLs verified 200.
-- [ ] **Open the awesome-dsh-plugin PR at/after `created_at + 24 h`** (`2026-12-19T15:10:59Z`; fork branch + YAML ready; scheduled reminder set).
+- [x] Open awesome-dsh-plugin PR #24438: <https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24438> (opened before the 24 h gate; Re-check workflow re-runs aged-in PRs). Verify the Submission gate is green after `2026-12-19T15:10:59Z` (scheduled reminder set).
 
 ## B. npm (optional — not required for listing)
 
@@ -30,14 +30,13 @@ Rules and URLs were checked on **2026-12-18**; re-read each market's own docs be
 
 The no-npm install path is already live: Release `v0.1.0` tarball at `https://github.com/TAKAKI753-alone/raw-to-social/releases/latest/download/raw-to-social.tgz`, verified by a clean-profile DSH install.
 
-## C. awesome-dsh-plugin PR (T+24 h) — keystone
+## C. awesome-dsh-plugin PR (opened; age gate pending) — keystone
 
 - [x] Fork `awesome-dsh-plugin/awesome-dsh-plugin`; branch `add-TAKAKI753-alone__raw-to-social` pushed to the fork with **only** `data/plugins/TAKAKI753-alone__raw-to-social.yml` added.
 - [x] YAML parses and matches `market/awesome-dsh-plugin.yml` (incl. icon + tarball fields).
-- [ ] Open the PR at/after `2026-12-19T15:10:59Z` with the title/body from `market/awesome-dsh-plugin-pr.md` (fill `<DATE>`).
+- [x] PR #24438 opened with title/body from `market/awesome-dsh-plugin-pr-body.md`: <https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24438>. Opened before the 24 h gate; the Re-check workflow (every 6 h) re-runs aged-in PRs.
 - [ ] Optional local preview `npm ci && node scripts/generate-readme.mjs`; do **not** commit README changes.
-- [ ] Open PR with title/body from `market/awesome-dsh-plugin-pr.md`; fill `<REPO_CREATED_AT>`, `<DATE>`, `<VERSION>`; check the boxes.
-- [ ] Watch CI: entry count → `dsh.bundle` → repo age → awesome-lint/site build; answer `held: author` on the same branch (one comment).
+- [ ] Watch CI: entry count → `dsh.bundle` → repo age → awesome-lint/site build; answer `held: author` on the same branch (one comment). Verify the Submission gate is green after `2026-12-19T15:10:59Z`.
 - [ ] After merge: entry in `awesome-dsh-plugin.com/plugins.json`; `dshmarket` / `dshmarket.com` pick it up; `cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json` includes it (native Discover).
 
 ## D. 2BingLing/dsh-market (issue submitted T-0; daily scan also runs 06:00)
