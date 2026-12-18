@@ -48,11 +48,13 @@ Every file is reopened and checked after writing: dimensions, ICC, 4:4:4, baseli
 dsh plugin --profile web add github:TAKAKI753-alone/raw-to-social
 ```
 
-or, once the package is on npm:
+or from the prebuilt release tarball (no git, no build step):
 
 ```sh
-dsh plugin --profile web add dsh-skill-raw-to-social
+dsh plugin --profile web add https://github.com/TAKAKI753-alone/raw-to-social/releases/latest/download/raw-to-social.tgz
 ```
+
+The package is not on npm yet; the name `dsh-skill-raw-to-social` is reserved for a future release. `github:TAKAKI753-alone/raw-to-social` also installs from source.
 
 Restart DSH, then ask naturally — for example: *"Use raw-to-social to export my 16 selects in F:\Photos\EastCoast to 2048 px JPEGs."* The skill is also available as `/raw-to-social` where slash skills are supported.
 

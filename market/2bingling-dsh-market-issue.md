@@ -28,8 +28,8 @@ Replace `TAKAKI753-alone` first (`node scripts/set-owner.mjs <owner>` rewrites i
 
 ## 补充说明（可选）
 
-- **有什么独特功能或使用场景**：面向 45–61 MP RAW 的「选片 → 发图」流程；不需要 Lightroom/ACR；相机 JPEG 渲染 = 摄影师的机内色彩与取景；DPR 无关的本地批处理，输出前逐张复核尺寸、ICC、4:4:4、baseline JPEG、无 EXIF；可选 4:5（Instagram）与 3:4（小红书）裁切；不静默删片，软焦/重复会在报告里指出。
-- **是否需要额外配置（API Key 等）**：不需要 API Key，也不联网。导出需要 Python 3.10+ 与 Pillow、numpy（`python -m pip install -r assets/raw-to-social/requirements.txt`）；DSH 插件安装本身无运行时依赖、无构建步骤。
+- **有什么独特功能或使用场景**：面向 45–61 MP RAW 的「选片 → 发图」流程；不需要 Lightroom/ACR；相机 JPEG 渲染 = 摄影师的机内色彩与取景；纯本地的批处理，输出前逐张复核尺寸、ICC、4:4:4、baseline JPEG、无 EXIF；可选 4:5（Instagram）与 3:4（小红书）裁切；不静默删片，软焦/重复会在报告里指出。
+- **是否需要额外配置（API Key 等）**：不需要 API Key，也不联网。导出需要 Python 3.10+ 与 Pillow、numpy（`python -m pip install -r assets/raw-to-social/requirements.txt`）；DSH 插件安装本身无 Node 运行时依赖、无构建步骤。
 - **有没有截图或演示链接**：仓库 README 与 `assets/social-preview.png`：https://github.com/TAKAKI753-alone/raw-to-social ；安装：`dsh plugin --profile web add dsh-skill-raw-to-social` 或 `dsh plugin --profile web add github:TAKAKI753-alone/raw-to-social`。
 
 > 备注：仓库已打 `dsh-plugin` topic，若每日自动扫描已经命中，可忽略本 issue。

@@ -66,7 +66,7 @@ installable with `dsh plugin add`.
 
 - [x] `package.json` declares `dsh.bundle.patch` (`./cordis.patch.yml`); the patch inserts a loader entry
       whose `name` equals the npm package name `dsh-skill-raw-to-social`; `main` (`lib/index.js`) is committed.
-- [x] Repository created `<REPO_CREATED_AT>`; this PR opened `<DATE>` — more than 1 day later.
+- [x] Repository created `2026-12-18T15:10:59Z`; this PR opened `<DATE>` — more than 1 day later.
 - [x] Topic `dsh-plugin` is set (plus `dsh`, `dsh-skill`, `deepseek-harness`, `agent-skills`).
 - [x] Descriptions are single-line, factual, without marketing terms, and each claim maps to code:
       embedded full-resolution JPEG extraction (`assets/raw-to-social/scripts/raw_to_social.py`), orientation
@@ -75,17 +75,15 @@ installable with `dsh plugin add`.
 - [x] `category: skill` — closest fit; happy to see it re-filed if a better category appears.
 - [x] `icon` is the GitHub-hosted PNG `assets/icon-512.png` in this repository.
 - [x] `screenshots.json` in this repository declares its own screenshots.
-- [x] npm: `dsh-skill-raw-to-social@<VERSION>` is published; its `repository` field points back to this repo.
-      (If npm is not published at submission time, drop this line — listing does not depend on it.)
+- [x] GitHub Release `v0.1.0` includes a prebuilt tarball (`raw-to-social.tgz`); the entry's `tarball:` points to
+      `releases/latest/download/raw-to-social.tgz`. npm publication is optional and not done at submission time.
 - [x] No `preinstall` / `install` / `postinstall` / `prepare` lifecycle scripts; `prepack` only runs the
       repository consistency check.
 
 ### Testing
 
 - Local checks pass: repository consistency (`node scripts/check.mjs`), plugin tests 4/4, exporter tests 74/74, and a 16-image regression whose outputs are byte-identical to the reference set. No GitHub Actions workflow is shipped in this repo.
-- Clean-profile install: `dsh plugin --profile <clean> add github:TAKAKI753-alone/raw-to-social` (or
-  `... add dsh-skill-raw-to-social@<VERSION>`) → skill lists as `raw-to-social`, `/raw-to-social` available
-  where slash skills are supported.
+- Clean-profile tarball install verified: `dsh plugin --profile rawtest add https://github.com/TAKAKI753-alone/raw-to-social/releases/download/v0.1.0/dsh-skill-raw-to-social-0.1.0.tgz` → profile records `dsh-skill-raw-to-social@0.1.0` and `--dump-config` mounts `skill-raw-to-social`. The skill registers as `raw-to-social`; `/raw-to-social` is available where slash skills are supported.
 - Real-world regression: 16 Sony A7R V selects exported byte-identically to the reference pipeline; outputs
   re-opened and validated for dimensions, ICC, 4:4:4, baseline JPEG and absence of EXIF.
 ```
@@ -99,7 +97,7 @@ installable with `dsh plugin add`.
 - **No comments in the yml** — YAML comments would become data.
 - **`npm:` is not a field** — the npm mapping is auto-collected only when the published package's `repository` field points back to this repo.
 - **`icon`** must be a GitHub-hosted raster (png/jpg/jpeg/webp). If the repo's default branch is not `main` or the icon is removed, drop the `icon:` line or fix the URL.
-- **`tarball:`** is optional; not needed here (npm + source both install).
+- **`tarball:`** points at the version-free `raw-to-social.tgz` asset in the latest GitHub Release; keep uploading that asset name with each future release so the URL never rots.
 - If a maintainer applies `held: author`, push fixes to the same branch and leave one comment describing what changed. Do not open a new PR.
 - One PR may add at most 3 entries; this is 1.
 

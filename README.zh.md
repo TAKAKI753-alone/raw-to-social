@@ -48,11 +48,13 @@
 dsh plugin --profile web add github:TAKAKI753-alone/raw-to-social
 ```
 
-发布到 npm 之后也可以：
+或使用预构建的 Release 包（不需要 git，也没有构建步骤）：
 
 ```sh
-dsh plugin --profile web add dsh-skill-raw-to-social
+dsh plugin --profile web add https://github.com/TAKAKI753-alone/raw-to-social/releases/latest/download/raw-to-social.tgz
 ```
+
+目前还没有发布到 npm；`dsh-skill-raw-to-social` 这个包名留给后续版本。`github:TAKAKI753-alone/raw-to-social` 也可以从源码安装。
 
 重启 DSH，然后直接说人话即可，例如：*“用 raw-to-social 把 F:\Photos\EastCoast 里我选的 16 张导出成 2048 px 的 JPEG。”* 支持斜杠命令的宿主里也可以用 `/raw-to-social`。
 
