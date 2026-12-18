@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Build / release
+*.tgz
+*.log
+
+# Local output and QA (never commit personal photos)
+select/
+qa/
+tests/tmp/
+tests/.tmp/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

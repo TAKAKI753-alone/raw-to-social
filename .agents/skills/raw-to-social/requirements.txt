@@ -1,0 +1,18 @@
+# raw-to-social runtime dependencies
+# Python 3.10+ is required (tested on Windows 11 / Python 3.13.5).
+#
+# Install:
+#   python -m pip install -r requirements.txt
+#   (or use a virtual environment: python -m venv .venv && .venv\Scripts\activate)
+#
+# Verified with:
+#   Pillow 11.1.0
+#   numpy 2.1.3
+#
+# Pillow: >= 9.1 for the Image.Resampling / Image.Transpose enums used by the
+# exporter.  ImageCms (LittleCMS), JPEG optimize/subsampling and Lanczos
+# resampling are part of Pillow itself; no ImageMagick, exiftool, dcraw or
+# camera-RAW codec is needed.
+# numpy: used for the luminance-only unsharp mask; >= 1.21 supports Python 3.10+.
+Pillow>=9.1.0
+numpy>=1.21

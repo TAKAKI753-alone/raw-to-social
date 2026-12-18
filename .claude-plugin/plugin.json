@@ -1,0 +1,22 @@
+{
+  "name": "raw-to-social",
+  "description": "Export large RAW photos from the camera-embedded full-resolution JPEG to social-media-ready sRGB JPEGs: 2048 px long edge, JPEG q92 4:4:4, light sharpening, stripped EXIF/GPS and a select/ output folder. No Lightroom/ACR; Sony ARW tested, other TIFF-based RAW best-effort. Not a RAW developer (no tone edits or highlight recovery).",
+  "version": "0.1.0",
+  "author": {
+    "name": "raw-to-social contributors"
+  },
+  "homepage": "https://github.com/TAKAKI753-alone/raw-to-social",
+  "repository": "https://github.com/TAKAKI753-alone/raw-to-social",
+  "license": "MIT",
+  "keywords": [
+    "raw",
+    "photography",
+    "social-media",
+    "sony",
+    "arw",
+    "jpeg",
+    "dsh-skill",
+    "dsh-plugin",
+    "agent-skills"
+  ]
+}

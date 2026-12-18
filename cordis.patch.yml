@@ -1,0 +1,6 @@
+# Composition layer for the raw-to-social DSH skill plugin.
+# Installed with: dsh plugin --profile <name> add dsh-skill-raw-to-social
+# The loader entry name must equal the npm package name.
+- insert:
+    - id: skill-raw-to-social
+      name: 'dsh-skill-raw-to-social'
